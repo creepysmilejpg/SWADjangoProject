@@ -1,0 +1,1438 @@
+                     
+                     
+┌───────────────────┐
+│ 209 Code Findings │
+└───────────────────┘
+                             
+    dojo/auditlog/services.py
+    ❯❱ rules.python.lang.best-practice.logging-error-without-handling
+          ❰❰ Blocking ❱❱
+          Errors should only be logged when handled. The code logs the error and propogates the exception,
+          consider reducing the level to warning or info.                                                 
+                                                                                                          
+          459┆ logger.error(f"Failed to disable pghistory triggers: {e}")
+          460┆ raise
+            ⋮┆----------------------------------------
+          466┆ logger.error(f"Failed to enable pghistory triggers: {e}")
+          467┆ raise
+                                       
+    dojo/authorization/authorization.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_anonymous" a function or an attribute? If it is a function, you may have meant
+          user.is_anonymous() because user.is_anonymous is always true.                        
+                                                                                               
+           61┆ if user.is_anonymous:
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_superuser" a function or an attribute? If it is a function, you may have meant
+          user.is_superuser() because user.is_superuser is always true.                        
+                                                                                               
+           63┆ if user.is_superuser or user.is_staff:
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_staff" a function or an attribute? If it is a function, you may have meant user.is_staff()
+          because user.is_staff is always true.                                                            
+                                                                                                           
+           63┆ if user.is_superuser or user.is_staff:
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_superuser" a function or an attribute? If it is a function, you may have meant
+          user.is_superuser() because user.is_superuser is always true.                        
+                                                                                               
+           75┆ return bool(user.is_superuser)
+            ⋮┆----------------------------------------
+          102┆ if user.is_superuser:
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_staff" a function or an attribute? If it is a function, you may have meant user.is_staff()
+          because user.is_staff is always true.                                                            
+                                                                                                           
+          111┆ return bool(user.is_staff)
+            ⋮┆----------------------------------------
+          125┆ if user.is_staff:
+            ⋮┆----------------------------------------
+          130┆ if user.is_staff:
+            ⋮┆----------------------------------------
+          170┆ return bool(user.is_staff)
+            ⋮┆----------------------------------------
+          177┆ return bool(user.is_staff)
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_superuser" a function or an attribute? If it is a function, you may have meant
+          user.is_superuser() because user.is_superuser is always true.                        
+                                                                                               
+          193┆ if user.is_superuser:
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_staff" a function or an attribute? If it is a function, you may have meant user.is_staff()
+          because user.is_staff is always true.                                                            
+                                                                                                           
+          203┆ return bool(user.is_staff)
+                                  
+    dojo/finding/api/serializer.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_authenticated" a function or an attribute? If it is a function, you may have meant
+          user.is_authenticated() because user.is_authenticated is always true.                    
+                                                                                                   
+          537┆ if user is not None and not user.is_authenticated:
+                             
+    dojo/finding/api/views.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_single" a function or an attribute? If it is a function, you may have meant
+          note_type.is_single() because note_type.is_single is always true.                 
+                                                                                            
+          489┆ if notes and note_type and note_type.is_single:
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_superuser" a function or an attribute? If it is a function, you may have meant
+          request.user.is_superuser() because request.user.is_superuser is always true.        
+                                                                                               
+          625┆ or request.user.is_superuser
+                                 
+    dojo/finding/api_v3/routes.py
+   ❯❯❱ rules.python.lang.maintainability.useless-inner-function
+          ❰❰ Blocking ❱❱
+          function `list_findings` is defined inside a function but never used
+                                                                              
+          197┆ @router.get("/findings", response=list_envelope(schema), url_name="findings_list")
+          198┆ def list_findings(request: HttpRequest):
+          199┆     filtered = apply_filters(request, _base_queryset(request, queryset_hook), filter_spec)
+          200┆
+          201┆     expand_tree, select_related, prefetch = plan(schema, request.GET.get("expand"))
+          202┆     # ?fields= may opt up into the detail field set (§4.7 Part A); the LIST queryset defers
+               the                                                                                        
+          203┆     # heavy detail columns that were not requested (Part B).
+          204┆     fields = parse_fields(request.GET.get("fields"), allowed_field_names(detail_schema))
+          205┆     fplan = plan_list_fields(schema, detail_schema, fields)
+          206┆     page_qs = (
+             [hid 18 additional lines, adjust with --max-lines-per-finding] 
+   ❯❯❱ rules.python.lang.maintainability.useless-inner-function
+          ❰❰ Blocking ❱❱
+          function `export_findings` is defined inside a function but never used
+                                                                                
+          228┆ @router.get("/findings/export.csv", url_name="findings_export_csv")
+          229┆ def export_findings(request: HttpRequest):
+          230┆     # Same filter contract as the list (filters, o=, q=, fields= incl. detail opt-up); no
+          231┆     # pagination/expand/include (rejected in the kernel). Streams the whole filtered set
+               (§4.15).                                                                                
+          232┆     filtered = apply_filters(request, _base_queryset(request, queryset_hook), filter_spec)
+          233┆     fields = parse_fields(request.GET.get("fields"), allowed_field_names(detail_schema))
+          234┆     fplan = plan_list_fields(schema, detail_schema, fields)
+          235┆     page_qs = (
+          236┆         filtered.select_related(*schema.SELECT_RELATED, *fplan.select_related)
+          237┆         .prefetch_related(*schema.PREFETCH_RELATED)
+             [hid 5 additional lines, adjust with --max-lines-per-finding] 
+   ❯❯❱ rules.python.lang.maintainability.useless-inner-function
+          ❰❰ Blocking ❱❱
+          function `get_finding` is defined inside a function but never used
+                                                                            
+          244┆ @router.get("/findings/{int:finding_id}", response=detail_schema,
+               url_name="findings_detail")                                      
+          245┆ def get_finding(request: HttpRequest, finding_id: int):
+          246┆     expand_tree, select_related, prefetch = plan(detail_schema, request.GET.get("expand"))
+          247┆     qs = (
+          248┆         _base_queryset(request, queryset_hook)
+          249┆         .select_related(*detail_schema.SELECT_RELATED)
+          250┆         .prefetch_related(*detail_schema.PREFETCH_RELATED)
+          251┆         .annotate(locations_count=Count("locations", distinct=True))
+          252┆     )
+          253┆     qs = plan_queryset(qs, select_related, prefetch)
+             [hid 10 additional lines, adjust with --max-lines-per-finding] 
+   ❯❯❱ rules.python.lang.maintainability.useless-inner-function
+          ❰❰ Blocking ❱❱
+          function `create_finding_route` is defined inside a function but never used
+                                                                                     
+          265┆ @router.post("/findings", response=detail_schema, url_name="findings_create")
+          266┆ @bind_payload(create_schema)
+          267┆ def create_finding_route(request: HttpRequest, payload):
+          268┆     data, extras = split_extras(payload.dict(), FindingWrite)
+          269┆     test_id = data.pop("test")
+          270┆     push_to_jira = data.pop("push_to_jira")
+          271┆     vulnerability_ids = data.pop("vulnerability_ids")
+          272┆     cwes = data.pop("cwes")
+          273┆     # Mirror UserHasFindingPermission -> check_post_permission(request, Test, "test",
+               "add"):                                                                              
+          274┆     # 404 if the test doesn't exist, 403 if the user can't add findings to it.
+             [hid 15 additional lines, adjust with --max-lines-per-finding] 
+   ❯❯❱ rules.python.lang.maintainability.useless-inner-function
+          ❰❰ Blocking ❱❱
+          function `update_finding_route` is defined inside a function but never used
+                                                                                     
+          291┆ @router.patch("/findings/{int:finding_id}", response=detail_schema,
+               url_name="findings_update")                                        
+          292┆ @bind_payload(update_schema)
+          293┆ def update_finding_route(request: HttpRequest, finding_id: int, payload):
+          294┆     finding = _base_queryset(request, queryset_hook).filter(pk=finding_id).first()
+          295┆     if finding is None:
+          296┆         msg = f"Finding {finding_id} not found"
+          297┆         raise not_found_problem(msg)  # 404: unknown or unauthorized-to-view
+          298┆     if not user_has_permission(request.user, finding, Permissions.Finding_Edit):
+          299┆         raise PermissionDenied  # 403: visible but not editable
+          300┆
+             [hid 18 additional lines, adjust with --max-lines-per-finding] 
+   ❯❯❱ rules.python.lang.maintainability.useless-inner-function
+          ❰❰ Blocking ❱❱
+          function `replace_finding_route` is defined inside a function but never used
+                                                                                      
+          320┆ @router.put("/findings/{int:finding_id}", response=detail_schema,
+               url_name="findings_replace")                                     
+          321┆ @bind_payload(replace_schema)
+          322┆ def replace_finding_route(request: HttpRequest, finding_id: int, payload):
+          323┆     # Full replace (PUT). Validates against the create-shaped FindingReplace (required
+               fields,                                                                               
+          324┆     # extra="forbid") and applies payload.dict() WITHOUT exclude_unset, so omitted
+               optionals                                                                         
+          325┆     # reset to their schema defaults -- a true full replace, mirroring v2's
+               update(partial=False)                                                      
+          326┆     # (§4.11). ``test`` is not in the replace schema (editable=False; never reassigned on
+               update,                                                                                  
+          327┆     # like PATCH). Goes through the service exactly like PATCH (full changes dict), so JIRA
+               /                                                                                          
+          328┆     # risk-acceptance / vuln-id side-effects flow through dojo/finding/services.py (I6).
+               Permission                                                                              
+          329┆     # ladder identical to PATCH: authorized-view resolve (404) then object Edit (403).
+             [hid 25 additional lines, adjust with --max-lines-per-finding] 
+   ❯❯❱ rules.python.lang.maintainability.useless-inner-function
+          ❰❰ Blocking ❱❱
+          function `delete_finding_route` is defined inside a function but never used
+                                                                                     
+          356┆ @router.delete("/findings/{int:finding_id}", url_name="findings_delete")
+          357┆ def delete_finding_route(request: HttpRequest, finding_id: int):
+          358┆     finding = _base_queryset(request, queryset_hook).filter(pk=finding_id).first()
+          359┆     if finding is None:
+          360┆         msg = f"Finding {finding_id} not found"
+          361┆         raise not_found_problem(msg)
+          362┆     if not user_has_permission(request.user, finding, Permissions.Finding_Delete):
+          363┆         raise PermissionDenied
+          364┆     delete_finding(finding, user=request.user)
+          365┆     response = HttpResponse(status=204)
+             [hid 2 additional lines, adjust with --max-lines-per-finding] 
+                                 
+    dojo/finding/deduplication.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          245┆ return finding.active is False and (finding.is_mitigated is True or finding.mitigated is
+               not None)                                                                               
+                          
+    dojo/finding/helper.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_authenticated" a function or an attribute? If it is a function, you may have meant        
+          get_current_user().is_authenticated() because get_current_user().is_authenticated is always true.
+                                                                                                           
+          120┆ if get_current_user() and get_current_user().is_authenticated:
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant  
+          new_state_finding.is_mitigated() because new_state_finding.is_mitigated is always true.
+                                                                                                 
+          160┆ if new_state_finding.is_mitigated:
+            ⋮┆----------------------------------------
+          178┆ if new_state_finding.is_mitigated:
+            ⋮┆----------------------------------------
+          189┆ new_state_finding.is_mitigated = False
+            ⋮┆----------------------------------------
+          201┆ new_state_finding.is_mitigated = True
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          new_original.is_mitigated() because new_original.is_mitigated is always true.        
+                                                                                               
+          924┆ if (new_original.active, new_original.is_mitigated) == (deleted_finding.active,
+               deleted_finding.is_mitigated):                                                 
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          deleted_finding.is_mitigated() because deleted_finding.is_mitigated is always true.  
+                                                                                               
+          924┆ if (new_original.active, new_original.is_mitigated) == (deleted_finding.active,
+               deleted_finding.is_mitigated):                                                 
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          1921┆ finding.is_mitigated = is_mitigated
+                          
+    dojo/finding/models.py
+    ❯❱ rules.python.django.correctness.no-null-string-field
+          ❰❰ Blocking ❱❱
+          Avoid using null on string-based fields such as CharField and TextField. If a string-based field has
+          null=True, that means it has two possible values for "no data": NULL, and the empty string. In most 
+          cases, it's redundant to have two possible values for "no data;" the Django convention is to use the
+          empty string, not NULL.                                                                             
+                                                                                                              
+          125┆ cve = models.CharField(max_length=50,
+          126┆                        null=True,
+          127┆                        blank=False,
+          128┆                        verbose_name=_("Vulnerability Id"),
+          129┆                        help_text=_("An id of a vulnerability in a security advisory      
+               associated with this finding. Can be a Common Vulnerabilities and Exposures (CVE) or from
+               other sources."))                                                                        
+            ⋮┆----------------------------------------
+          148┆ cvssv3 = models.TextField(validators=[cvss3_validator],
+          149┆                           max_length=117,
+          150┆                           null=True,
+          151┆                           verbose_name=_("CVSS3 Vector"),
+          152┆                           help_text=_("Common Vulnerability Scoring System version 3
+               (CVSS3) score associated with this finding."))                                      
+            ⋮┆----------------------------------------
+          159┆ cvssv4 = models.TextField(validators=[cvss4_validator],
+          160┆                           max_length=255,
+          161┆                           null=True,
+          162┆                           verbose_name=_("CVSS4 vector"),
+          163┆                           help_text=_("Common Vulnerability Scoring System version 4
+               (CVSS4) score associated with this finding."))                                      
+            ⋮┆----------------------------------------
+          170┆ url = models.TextField(null=True,
+          171┆                        blank=True,
+          172┆                        editable=False,
+          173┆                        verbose_name=_("URL"),
+          174┆                        help_text=_("External reference that provides more information about
+               this flaw."))  # not displayed and pretty much the same as references. To remove?          
+            ⋮┆----------------------------------------
+          180┆ mitigation = models.TextField(verbose_name=_("Mitigation"),
+          181┆                             null=True,
+          182┆                             blank=True,
+          183┆                             help_text=_("Text describing how to best fix the flaw."))
+            ⋮┆----------------------------------------
+          188┆ fix_version = models.CharField(null=True,
+          189┆                                      blank=True,
+          190┆                                      max_length=100,
+          191┆                                      verbose_name=_("Fix version"),
+          192┆                                      help_text=_("Version of the affected component in
+               which the flaw is fixed."))                                                           
+            ⋮┆----------------------------------------
+          193┆ impact = models.TextField(verbose_name=_("Impact"),
+          194┆                             null=True,
+          195┆                             blank=True,
+          196┆                             help_text=_("Text describing the impact this flaw has on
+               systems, products, enterprise, etc."))                                              
+            ⋮┆----------------------------------------
+          197┆ steps_to_reproduce = models.TextField(null=True,
+          198┆                                       blank=True,
+          199┆                                       verbose_name=_("Steps to Reproduce"),
+          200┆                                       help_text=_("Text describing the steps that must be
+               followed in order to reproduce the flaw / bug."))                                        
+            ⋮┆----------------------------------------
+          201┆ severity_justification = models.TextField(null=True,
+          202┆                                           blank=True,
+          203┆                                           verbose_name=_("Severity Justification"),
+          204┆                                           help_text=_("Text describing why a certain
+               severity was associated with this flaw."))                                          
+            ⋮┆----------------------------------------
+          211┆ references = models.TextField(null=True,
+          212┆                               blank=True,
+          213┆                               db_column="refs",
+          214┆                               verbose_name=_("References"),
+          215┆                               help_text=_("The external documentation available for this
+               flaw."))                                                                                
+            ⋮┆----------------------------------------
+          331┆ param = models.TextField(null=True,
+          332┆                          blank=True,
+          333┆                          editable=False,
+          334┆                          verbose_name=_("Parameter"),
+          335┆                          help_text=_("Parameter used to trigger the issue (DAST)."))
+            ⋮┆----------------------------------------
+          336┆ payload = models.TextField(null=True,
+          337┆                            blank=True,
+          338┆                            editable=False,
+          339┆                            verbose_name=_("Payload"),
+          340┆                            help_text=_("Payload used to attack the service / application
+               and trigger the bug / problem."))                                                       
+            ⋮┆----------------------------------------
+          341┆ hash_code = models.CharField(null=True,
+          342┆                              blank=True,
+          343┆                              editable=False,
+          344┆                              max_length=64,
+          345┆                              verbose_name=_("Hash Code"),
+          346┆                              help_text=_("A hash over a configurable set of fields that is
+               used for findings deduplication."))                                                       
+            ⋮┆----------------------------------------
+          351┆ file_path = models.CharField(null=True,
+          352┆                              blank=True,
+          353┆                              max_length=4000,
+          354┆                              verbose_name=_("File path"),
+          355┆                              help_text=_("Identified file(s) containing the flaw."))
+            ⋮┆----------------------------------------
+          356┆ component_name = models.CharField(null=True,
+          357┆                                   blank=True,
+          358┆                                   max_length=500,
+          359┆                                   verbose_name=_("Component name"),
+          360┆                                   help_text=_("Name of the affected component (library
+               name, part of a system, ...)."))                                                      
+            ⋮┆----------------------------------------
+          361┆ component_version = models.CharField(null=True,
+          362┆                                      blank=True,
+          363┆                                      max_length=100,
+          364┆                                      verbose_name=_("Component version"),
+          365┆                                      help_text=_("Version of the affected component."))
+            ⋮┆----------------------------------------
+          388┆ unique_id_from_tool = models.CharField(null=True,
+          389┆                                        blank=True,
+          390┆                                        max_length=500,
+          391┆                                        verbose_name=_("Unique ID from tool"),
+          392┆                                        help_text=_("Vulnerability technical id from the  
+               source tool. Allows to track unique vulnerabilities over time across subsequent scans."))
+            ⋮┆----------------------------------------
+          393┆ vuln_id_from_tool = models.CharField(null=True,
+          394┆                                      blank=True,
+          395┆                                      max_length=500,
+          396┆                                      verbose_name=_("Vulnerability ID from tool"),
+          397┆                                      help_text=_("Non-unique technical id from the source
+               tool associated with the vulnerability type."))                                          
+            ⋮┆----------------------------------------
+          398┆ sast_source_object = models.CharField(null=True,
+          399┆                                       blank=True,
+          400┆                                       max_length=500,
+          401┆                                       verbose_name=_("SAST Source Object"),
+          402┆                                       help_text=_("Source object (variable, function...) of
+               the attack vector."))                                                                      
+            ⋮┆----------------------------------------
+          403┆ sast_sink_object = models.CharField(null=True,
+          404┆                                     blank=True,
+          405┆                                     max_length=500,
+          406┆                                     verbose_name=_("SAST Sink Object"),
+          407┆                                     help_text=_("Sink object (variable, function...) of the
+               attack vector."))                                                                          
+            ⋮┆----------------------------------------
+          412┆ sast_source_file_path = models.CharField(null=True,
+          413┆                                          blank=True,
+          414┆                                          max_length=4000,
+          415┆                                          verbose_name=_("SAST Source File Path"),
+          416┆                                          help_text=_("Source file path of the attack
+               vector."))                                                                          
+            ⋮┆----------------------------------------
+          429┆ service = models.CharField(null=True,
+          430┆                            blank=True,
+          431┆                            max_length=200,
+          432┆                            verbose_name=_("Service"),
+          433┆                            help_text=_("A service is a self-contained piece of             
+               functionality within a Product. This is an optional field which is used in deduplication of
+               findings when set."))                                                                      
+            ⋮┆----------------------------------------
+          440┆ planned_remediation_version = models.CharField(null=True,
+          441┆                                     blank=True,
+          442┆                                     max_length=99,
+          443┆                                     verbose_name=_("Planned remediation version"),
+          444┆                                     help_text=_("The target version when the vulnerability
+               should be fixed / remediated"))                                                           
+            ⋮┆----------------------------------------
+          446┆ effort_for_fixing = models.CharField(null=True,
+          447┆                             blank=True,
+          448┆                             max_length=99,
+          449┆                             verbose_name=_("Effort for fixing"),
+          450┆                             help_text=_("Effort for fixing / remediating the vulnerability
+               (Low, Medium, High)"))                                                                    
+   
+   ❯❯❱ rules.python.django.correctness.nontext-field-must-set-null-true
+          ❰❰ Blocking ❱❱
+          null=True should be set if blank=True is set on non-text fields.
+                                                                          
+          452┆ tags = TagField(blank=True, force_lowercase=True, help_text=_("Add tags that help describe
+               this finding. Choose from the list or add new tags. Press Enter key to add."))            
+            ⋮┆----------------------------------------
+          453┆ inherited_tags = TagField(blank=True, force_lowercase=True, help_text=_("Internal use tags 
+               sepcifically for maintaining parity with product. This field will be present as a subset in
+               the tags field"))                                                                          
+   
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          self.is_mitigated() because self.is_mitigated is always true.                        
+                                                                                               
+          1155┆ if self.mitigated or self.is_mitigated:
+   
+    ❯❱ rules.python.django.correctness.no-null-string-field
+          ❰❰ Blocking ❱❱
+          Avoid using null on string-based fields such as CharField and TextField. If a string-based field has
+          null=True, that means it has two possible values for "no data": NULL, and the empty string. In most 
+          cases, it's redundant to have two possible values for "no data;" the Django convention is to use the
+          empty string, not NULL.                                                                             
+                                                                                                              
+          1587┆ vulnerability_id_type = models.CharField(max_length=20, null=True, blank=True,
+               editable=False, db_index=True)                                                 
+   
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          find.is_mitigated() because find.is_mitigated is always true.                        
+                                                                                               
+          1732┆ if all(find.is_mitigated for find in self.findings.all()):
+   
+    ❯❱ rules.python.django.correctness.no-null-string-field
+          ❰❰ Blocking ❱❱
+          Avoid using null on string-based fields such as CharField and TextField. If a string-based field has
+          null=True, that means it has two possible values for "no data": NULL, and the empty string. In most 
+          cases, it's redundant to have two possible values for "no data;" the Django convention is to use the
+          empty string, not NULL.                                                                             
+                                                                                                              
+          1754┆ cve = models.CharField(max_length=50,
+          1755┆                        null=True,
+          1756┆                        blank=False,
+          1757┆                        verbose_name="Vulnerability Id",
+          1758┆                        help_text="An id of a vulnerability in a security advisory       
+               associated with this finding. Can be a Common Vulnerabilities and Exposures (CVE) or from
+               other sources.")                                                                         
+            ⋮┆----------------------------------------
+          1759┆ cvssv3 = models.TextField(help_text=_("Common Vulnerability Scoring System version 3
+               (CVSSv3) score associated with this finding."), validators=[cvss3_validator],        
+               max_length=117, null=True, verbose_name=_("CVSS v3 vector"))                         
+            ⋮┆----------------------------------------
+          1761┆ cvssv4 = models.TextField(help_text=_("Common Vulnerability Scoring System version 4
+               (CVSS4) score associated with this finding."), validators=[cvss4_validator],         
+               max_length=255, null=True, verbose_name=_("CVSS4 vector"))                           
+            ⋮┆----------------------------------------
+          1764┆ severity = models.CharField(max_length=200, null=True, blank=True)
+            ⋮┆----------------------------------------
+          1765┆ description = models.TextField(null=True, blank=True)
+            ⋮┆----------------------------------------
+          1766┆ mitigation = models.TextField(null=True, blank=True)
+            ⋮┆----------------------------------------
+          1767┆ impact = models.TextField(null=True, blank=True)
+            ⋮┆----------------------------------------
+          1768┆ references = models.TextField(null=True, blank=True, db_column="refs")
+            ⋮┆----------------------------------------
+          1770┆ numerical_severity = models.CharField(max_length=4, null=True, blank=True, editable=False)
+            ⋮┆----------------------------------------
+          1774┆ fix_version = models.CharField(max_length=100, null=True, blank=True, help_text=_("Version
+               where fix is available"))                                                                  
+            ⋮┆----------------------------------------
+          1775┆ planned_remediation_version = models.CharField(max_length=99, null=True, blank=True,
+               help_text=_("Target version for remediation"))                                       
+            ⋮┆----------------------------------------
+          1776┆ effort_for_fixing = models.CharField(max_length=99, null=True, blank=True,
+               help_text=_("Effort estimate for fixing (e.g., Low/Medium/High)"))         
+            ⋮┆----------------------------------------
+          1779┆ steps_to_reproduce = models.TextField(null=True, blank=True, help_text=_("Standard
+               reproduction steps for this vulnerability type"))                                  
+            ⋮┆----------------------------------------
+          1780┆ severity_justification = models.TextField(null=True, blank=True, help_text=_("Explanation
+               of why this severity level is appropriate"))                                              
+            ⋮┆----------------------------------------
+          1781┆ component_name = models.CharField(max_length=500, null=True, blank=True,
+               help_text=_("Affected component name (e.g., library name)"))             
+            ⋮┆----------------------------------------
+          1782┆ component_version = models.CharField(max_length=100, null=True, blank=True,
+               help_text=_("Affected component version"))                                  
+            ⋮┆----------------------------------------
+          1785┆ notes = models.TextField(null=True, blank=True, help_text=_("Note content to add when
+               applying this template"))                                                             
+            ⋮┆----------------------------------------
+          1788┆ vulnerability_ids_text = models.TextField(null=True, blank=True,
+               help_text=_("Vulnerability IDs (one per line)"))                 
+            ⋮┆----------------------------------------
+          1789┆ endpoints_text = models.TextField(null=True, blank=True, help_text=_("Endpoint URLs (one
+               per line)"))                                                                             
+   
+   ❯❯❱ rules.python.django.correctness.nontext-field-must-set-null-true
+          ❰❰ Blocking ❱❱
+          null=True should be set if blank=True is set on non-text fields.
+                                                                          
+          1791┆ tags = TagField(blank=True, force_lowercase=True, help_text=_("Add tags that help describe
+               this finding template. Choose from the list or add new tags. Press Enter key to add."))    
+                            
+    dojo/finding/ui/forms.py
+    ❯❱ rules.python.django.security.audit.avoid-mark-safe
+          ❰❰ Blocking ❱❱
+          'mark_safe()' is used to mark a string as "safe" for HTML output. This disables escaping and could
+          therefore subject the content to XSS attacks. Use 'django.utils.html.format_html()' to build HTML 
+          for rendering instead.                                                                            
+                                                                                                            
+           91┆ return mark_safe(html)
+                            
+    dojo/finding/ui/views.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          849┆ finding.is_mitigated = True
+            ⋮┆----------------------------------------
+          891┆ is_mitigated=finding.is_mitigated,
+            ⋮┆----------------------------------------
+          1303┆ finding.is_mitigated = True
+            ⋮┆----------------------------------------
+          1312┆ finding.is_mitigated = False
+            ⋮┆----------------------------------------
+          1373┆ finding.is_mitigated = False
+   
+    ❯❱ rules.python.django.security.django-using-request-post-after-is-valid
+          ❰❰ Blocking ❱❱
+          Use form.cleaned_data[] instead of request.POST[] after form.is_valid() has been executed to only
+          access sanitized data                                                                            
+                                                                                                           
+          1485┆ finding.planned_remediation_date = request.POST.get(
+          1486┆     "planned_remediation_date", "",
+          1487┆ )
+   
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          1570┆ if not finding.active or finding.is_mitigated:
+            ⋮┆----------------------------------------
+          1586┆ finding.is_mitigated = False
+            ⋮┆----------------------------------------
+          1679┆ if finding.is_mitigated:
+   
+    ❯❱ rules.python.django.security.audit.avoid-mark-safe
+          ❰❰ Blocking ❱❱
+          'mark_safe()' is used to mark a string as "safe" for HTML output. This disables escaping and could
+          therefore subject the content to XSS attacks. Use 'django.utils.html.format_html()' to build HTML 
+          for rendering instead.                                                                            
+                                                                                                            
+          1789┆ mark_safe(
+          1790┆     'Finding template added successfully. You may edit it <a              
+               href="{}">here</a>.'.format(reverse("edit_template", args=(template.id,))),
+          1791┆ ),
+   
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          find.is_mitigated() because find.is_mitigated is always true.                        
+                                                                                               
+          2516┆ find.is_mitigated = form.cleaned_data["is_mitigated"]
+            ⋮┆----------------------------------------
+          2524┆ find.is_mitigated = form.cleaned_data["is_mitigated"]
+                                   
+    dojo/importers/base_importer.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          1480┆ finding.is_mitigated = True
+            ⋮┆----------------------------------------
+          1537┆ finding.is_mitigated = True
+                                        
+    dojo/importers/default_reimporter.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          948┆ mitigated_findings = [finding for finding in findings if not finding.mitigated or not
+               finding.is_mitigated]                                                                
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          existing_finding.is_mitigated() because existing_finding.is_mitigated is always true.
+                                                                                               
+          1162┆ if existing_finding.is_mitigated:
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          unsaved_finding.is_mitigated() because unsaved_finding.is_mitigated is always true.  
+                                                                                               
+          1220┆ if unsaved_finding.is_mitigated:
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          existing_finding.is_mitigated() because existing_finding.is_mitigated is always true.
+                                                                                               
+          1275┆ existing_finding.is_mitigated = False
+            ⋮┆----------------------------------------
+          1375┆ if not (existing_finding.mitigated and existing_finding.is_mitigated):
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          unsaved_finding.is_mitigated() because unsaved_finding.is_mitigated is always true.  
+                                                                                               
+          1380┆ if unsaved_finding.is_mitigated:
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          existing_finding.is_mitigated() because existing_finding.is_mitigated is always true.
+                                                                                               
+          1389┆ existing_finding.is_mitigated = True
+                                      
+    dojo/importers/endpoint_manager.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          new_finding.is_mitigated() because new_finding.is_mitigated is always true.          
+                                                                                               
+          166┆ if new_finding.is_mitigated:
+                                      
+    dojo/importers/location_manager.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+           46┆ if finding.is_mitigated and not (finding.false_p or finding.out_of_scope or
+               finding.risk_accepted):                                                    
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          new_finding.is_mitigated() because new_finding.is_mitigated is always true.          
+                                                                                               
+          421┆ if new_finding.is_mitigated:
+                                
+    dojo/jira/api/serializers.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_anonymous" a function or an attribute? If it is a function, you may have meant
+          user.is_anonymous() because user.is_anonymous is always true.                        
+                                                                                               
+           34┆ if jira_project_field is not None and user is not None and not user.is_anonymous:
+                       
+    dojo/jira/helper.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          find.is_mitigated() because find.is_mitigated is always true.                        
+                                                                                               
+          135┆ logger.debug(f"Finding {find.id} status {find.active} {find.verified} {find.is_mitigated}")
+            ⋮┆----------------------------------------
+          144┆ if all(find.is_mitigated for find in findings):
+   
+    ❯❱ rules.python.lang.security.audit.non-literal-import
+          ❰❰ Blocking ❱❱
+          Untrusted user input in `importlib.import_module()` function allows an attacker to load arbitrary
+          code. Avoid dynamic values in `importlib.import_module()` or use a whitelist to prevent running  
+          untrusted code.                                                                                  
+                                                                                                           
+          462┆ m = importlib.import_module(mn)
+            ⋮┆----------------------------------------
+          480┆ m = importlib.import_module(mn)
+   
+    ❯❱ rules.python.lang.best-practice.logging-error-without-handling
+          ❰❰ Blocking ❱❱
+          Errors should only be logged when handled. The code logs the error and propogates the exception,
+          consider reducing the level to warning or info.                                                 
+                                                                                                          
+          495┆ logger.exception("logged in to JIRA %s unsuccessful", jira_server)
+          496┆
+          497┆ error_message = e.text if hasattr(e, "text") else e.message if hasattr(e, "message") else
+               e.args[0]                                                                                
+          498┆
+          499┆ if e.status_code in {401, 403}:
+          500┆     log_jira_generic_alert("JIRA Authentication Error", error_message)
+          501┆ else:
+          502┆     log_jira_generic_alert("Unknown JIRA Connection Error", error_message)
+          503┆
+          504┆ add_error_message_to_response("Unable to authenticate to JIRA. Please check the URL,       
+               username, password, captcha challenge, Network connection. Details in alert on top right. "
+               + str(error_message))                                                                      
+             [hid 1 additional lines, adjust with --max-lines-per-finding] 
+          508┆ logger.exception("Unknown JIRA Connection Error")
+          509┆ error_message = re.text if hasattr(re, "text") else re.message if hasattr(re, "message")
+               else re.args[0]                                                                         
+          510┆ log_jira_generic_alert("Unknown JIRA Connection Error", re)
+          511┆
+          512┆ add_error_message_to_response("Unable to authenticate to JIRA. Please check the URL,       
+               username, password, captcha challenge, Network connection. Details in alert on top right. "
+               + str(error_message))                                                                      
+          513┆ raise
+   
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          2174┆ finding.is_mitigated = False
+            ⋮┆----------------------------------------
+          2197┆ finding.is_mitigated = False
+            ⋮┆----------------------------------------
+          2202┆ elif not finding.is_mitigated:
+            ⋮┆----------------------------------------
+          2206┆ finding.is_mitigated = True
+            ⋮┆----------------------------------------
+          2222┆ finding.is_mitigated = False
+                       
+    dojo/jira/models.py
+    ❯❱ rules.python.django.correctness.no-null-string-field
+          ❰❰ Blocking ❱❱
+          Avoid using null on string-based fields such as CharField and TextField. If a string-based field has
+          null=True, that means it has two possible values for "no data": NULL, and the empty string. In most 
+          cases, it's redundant to have two possible values for "no data;" the Django convention is to use the
+          empty string, not NULL.                                                                             
+                                                                                                              
+           21┆ issue_template_dir = models.CharField(max_length=255,
+           22┆                                   null=True,
+           23┆                                   blank=True,
+           24┆                                   help_text=_("Choose the folder containing the Django
+               templates used to render the JIRA issue description. These are stored in              
+               dojo/templates/issue-trackers. Leave empty to use the default jira_full templates.")) 
+            ⋮┆----------------------------------------
+           33┆ finding_text = models.TextField(null=True, blank=True, help_text=_("Additional text that  
+               will be added to the finding in Jira. For example including how the finding was created or
+               who to contact for more information."))                                                   
+            ⋮┆----------------------------------------
+           34┆ accepted_mapping_resolution = models.CharField(null=True, blank=True, max_length=300,      
+               verbose_name="Risk Accepted resolution mapping", help_text=_('JIRA issues that are closed  
+               in JIRA with one of these resolutions will result in the Finding becoming Risk Accepted in 
+               Defect Dojo. JIRA issues that are closed in JIRA with one of these resolutions will result 
+               in the Finding becoming Risk Accepted in Defect Dojo. The expiration time for this Risk    
+               Acceptance will be determined by the "Risk acceptance form default days" in "System        
+               Settings". This mapping is not used when Findings are pushed to JIRA. In that case the Risk
+               Accepted Findings are closed in JIRA and JIRA sets the default resolution.'))              
+            ⋮┆----------------------------------------
+           35┆ false_positive_mapping_resolution = models.CharField(null=True, blank=True,               
+               verbose_name="False Positive resolution mapping", max_length=300, help_text=_("JIRA issues
+               that are closed in JIRA with one of these resolutions will result in the Finding being    
+               marked as False Positive Defect Dojo. This mapping is not used when Findings are pushed to
+               JIRA. In that case the Finding is closed in JIRA and JIRA sets the default resolution.")) 
+            ⋮┆----------------------------------------
+           98┆ issue_template_dir = models.CharField(max_length=255,
+           99┆                                   null=True,
+          100┆                                   blank=True,
+          101┆                                   help_text=_("Choose the folder containing the Django
+               templates used to render the JIRA issue description. These are stored in              
+               dojo/templates/issue-trackers. Leave empty to use the default jira_full templates.")) 
+            ⋮┆----------------------------------------
+          112┆ default_assignee = models.CharField(max_length=200, blank=True, null=True,
+          113┆                                  help_text=_("JIRA default assignee (name). If left blank
+               then it defaults to whatever is configured in JIRA."))                                   
+            ⋮┆----------------------------------------
+          114┆ jira_labels = models.CharField(max_length=200, blank=True, null=True,
+          115┆                                help_text=_("JIRA issue labels space seperated"))
+   
+   ❯❯❱ rules.python.django.correctness.nontext-field-must-set-null-true
+          ❰❰ Blocking ❱❱
+          null=True should be set if blank=True is set on non-text fields.
+                                                                          
+          119┆ push_all_issues = models.BooleanField(default=False, blank=True,
+          120┆      help_text=_("Automatically create JIRA tickets for verified findings, assuming  
+               enforce_verified_status is True, or for all findings otherwise. Once linked, the JIRA
+               ticket will continue to sync, regardless of status in DefectDojo."))                 
+            ⋮┆----------------------------------------
+          121┆ enable_engagement_epic_mapping = models.BooleanField(default=False,
+          122┆                                                      blank=True)
+            ⋮┆----------------------------------------
+          124┆ push_notes = models.BooleanField(default=False, blank=True)
+            ⋮┆----------------------------------------
+          125┆ product_jira_sla_notification = models.BooleanField(default=False, blank=True,
+               verbose_name=_("Send SLA notifications as comment?"))                         
+            ⋮┆----------------------------------------
+          129┆ suppress_sla_notification_comments = models.BooleanField(default=False, db_default=False,
+               blank=True, verbose_name=_("Never send SLA notifications as comment"),                   
+          130┆     help_text=_("Overrides the Jira instance's 'Globally send SLA notifications as       
+               comment?' setting: no SLA notification is posted as a Jira comment for this Jira project.
+               Email, in-app and other SLA notifications are still sent."))                             
+            ⋮┆----------------------------------------
+          131┆ risk_acceptance_expiration_notification = models.BooleanField(default=False, blank=True,
+               verbose_name=_("Send Risk Acceptance expiration notifications as comment?"))            
+            ⋮┆----------------------------------------
+          132┆ enabled = models.BooleanField(
+          133┆     verbose_name=_("Enable Connection With Jira Project"),
+          134┆     help_text=_("When disabled, Findings will no longer be pushed to Jira, even if they
+               have already been pushed previously."),                                                
+          135┆     default=True,
+          136┆     blank=True)
+                      
+    dojo/jira/views.py
+    ❯❱ rules.python.django.security.audit.xss.direct-use-of-httpresponse
+          ❰❰ Blocking ❱❱
+          Detected data rendered directly to the end user via 'HttpResponse' or a similar object. This
+          bypasses Django's built-in cross-site scripting (XSS) defenses and could result in an XSS   
+          vulnerability. Use Django's template engine to safely render HTML.                          
+                                                                                                      
+           50┆ return HttpResponse(message, status=200)
+   
+    ❯❱ rules.python.django.security.audit.no-csrf-exempt
+          ❰❰ Blocking ❱❱
+          Detected usage of @csrf_exempt, which indicates that there is no CSRF token set for this route. This
+          could lead to an attacker manipulating the user's account and exfiltration of private data. Instead,
+          create a function without this decorator.                                                           
+                                                                                                              
+           53┆ @csrf_exempt
+           54┆ @require_POST
+           55┆ def webhook(request, secret=None):
+           56┆     """
+           57┆     For examples of incoming json, see the unit tests for the webhook:
+           58┆         https://github.com/DefectDojo/django-        
+               DefectDojo/blob/master/unittests/test_jira_webhook.py
+           59┆     or the officials docs (which are not always clear):
+           60┆         https://developer.atlassian.com/server/jira/platform/webhooks/
+           61┆
+           62┆     All responses here will return a 201 so that we may have control over the
+             [hid 128 additional lines, adjust with --max-lines-per-finding] 
+                            
+    dojo/product/ui/views.py
+   ❯❯❱ rules.python.django.security.injection.tainted-sql-string
+          ❰❰ Blocking ❱❱
+          Detected user input used to manually construct a SQL string. This is usually bad practice because 
+          manual construction could accidentally result in a SQL injection. An attacker could use a SQL     
+          injection to steal or modify contents of the database. Instead, use a parameterized query which is
+          available by default in most database engines. Alternatively, consider using the Django object-   
+          relational mappers (ORM) instead of raw SQL queries.                                              
+                                                                                                            
+          965┆ logger.info("Create label in repo: " + github_pkey.git_project)
+                                  
+    dojo/settings/settings.dist.py
+    ❯❱ rules.python.django.security.audit.django-rest-framework.missing-throttle-config
+          ❰❰ Blocking ❱❱
+          Django REST framework configuration is missing default rate- limiting options. This could        
+          inadvertently allow resource starvation or Denial of Service (DoS) attacks. Add                  
+          'DEFAULT_THROTTLE_CLASSES' and 'DEFAULT_THROTTLE_RATES' to add rate-limiting to your application.
+                                                                                                           
+          853┆ REST_FRAMEWORK = {
+                                 
+    dojo/tools/accuknox/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          226┆ finding.is_mitigated = status == STATUS_FIXED
+            ⋮┆----------------------------------------
+          229┆ finding.active = not (finding.is_mitigated or finding.risk_accepted or finding.duplicate)
+                             
+    dojo/tools/aqua/parser.py
+   ❯❯❱ rules.python.lang.correctness.common-mistakes.identical-is-comparison
+          ❰❰ Blocking ❱❱
+          Found identical comparison using is. Ensure this is what you intended.
+                                                                                
+          173┆ if score is None:
+                                       
+    dojo/tools/aws_inspector2/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+           99┆ finding.is_mitigated = is_mitigated
+   
+    ❯❱ rules.python.lang.correctness.common-mistakes.string-concat-in-list
+          ❰❰ Blocking ❱❱
+          Detected strings that are implicitly concatenated inside a list. Python will implicitly concatenate
+          strings when not explicitly delimited. Was this supposed to be individual elements of the list?    
+                                                                                                             
+          121┆ (
+          122┆     f"*Vulnerable package*: {vulnerability_package.get('name', 'N/A')}\n"
+          123┆     f"\tpackage manager: {vulnerability_package.get('packageManager', 'N/A')}\n"
+          124┆     f"\tversion: {vulnerability_package.get('version', 'N/A')}\n"
+          125┆     f"\tfixed version: {vulnerability_package.get('fixedInVersion', 'N/A')}\n"
+          126┆     f"\tremediation: {vulnerability_package.get('remediation', 'N/A')}\n"
+          127┆ )
+                                                   
+    dojo/tools/blackduck_component_risk/importer.py
+    ❯❱ rules.python.lang.best-practice.logging-error-without-handling
+          ❰❰ Blocking ❱❱
+          Errors should only be logged when handled. The code logs the error and propogates the exception,
+          consider reducing the level to warning or info.                                                 
+                                                                                                          
+           67┆ logger.exception("Could not process zip file")
+           68┆ # Raise exception to error-out if the zip is missing either of
+           69┆ # these files.
+           70┆ if not (c_file and s_file):
+           71┆     msg = "Zip file missing needed files!"
+           72┆     raise Exception(msg)
+                                      
+    dojo/tools/checkmarx_one/parser.py
+    ❯❱ rules.python.lang.correctness.common-mistakes.string-concat-in-list
+          ❰❰ Blocking ❱❱
+          Detected strings that are implicitly concatenated inside a list. Python will implicitly concatenate
+          strings when not explicitly delimited. Was this supposed to be individual elements of the list?    
+                                                                                                             
+          150┆ f"**File Name**: {node.get('fileName')}\n"
+          151┆ f"**Method**: {node.get('method')}\n"
+          152┆ f"**Line**: {node.get('line')}\n"
+          153┆ f"**Code Snippet**: {node.get('code')}\n"
+                                     
+    dojo/tools/coverity_api/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+           93┆ finding.is_mitigated = True
+                             
+    dojo/tools/csaf/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          212┆ finding.is_mitigated = True
+                                       
+    dojo/tools/cyclonedx/json_parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          164┆ finding.is_mitigated = True
+                                      
+    dojo/tools/cyclonedx/xml_parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          347┆ finding.is_mitigated = True
+                                         
+    dojo/tools/dependency_track/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          265┆ finding.is_mitigated = True
+                         
+    dojo/tools/factory.py
+    ❯❱ rules.python.lang.security.audit.non-literal-import
+          ❰❰ Blocking ❱❱
+          Untrusted user input in `importlib.import_module()` function allows an attacker to load arbitrary
+          code. Avoid dynamic values in `importlib.import_module()` or use a whitelist to prevent running  
+          untrusted code.                                                                                  
+                                                                                                           
+          102┆ module = import_module(f"dojo.tools.{module_name}.parser")
+                                    
+    dojo/tools/finitestate/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          276┆ finding.is_mitigated = True
+                                    
+    dojo/tools/fortify/fpr_parser.py
+   ❯❯❱ rules.python.lang.security.use-defused-xml
+          ❰❰ Blocking ❱❱
+          The Python documentation recommends using `defusedxml` instead of `xml` because the native Python
+          `xml` library is vulnerable to XML External Entity (XXE) attacks. These attacks can leak         
+          confidential data and "XML bombs" can cause denial of service.                                   
+                                                                                                           
+            3┆ from xml.etree.ElementTree import Element
+                                    
+    dojo/tools/generic/csv_parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+           41┆ finding.is_mitigated = self._convert_bool(row.get("IsMitigated"))
+                                             
+    dojo/tools/github_vulnerability/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+           99┆ finding.is_mitigated = True
+                                
+    dojo/tools/groupib/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          225┆ finding.is_mitigated = True
+                                    
+    dojo/tools/hcl_appscan/parser.py
+   ❯❯❱ rules.python.lang.security.use-defused-xml
+          ❰❰ Blocking ❱❱
+          The Python documentation recommends using `defusedxml` instead of `xml` because the native Python
+          `xml` library is vulnerable to XML External Entity (XXE) attacks. These attacks can leak         
+          confidential data and "XML bombs" can cause denial of service.                                   
+                                                                                                           
+            1┆ from xml.dom import NamespaceErr
+                                      
+    dojo/tools/hcl_asoc_sast/parser.py
+   ❯❯❱ rules.python.lang.security.use-defused-xml
+          ❰❰ Blocking ❱❱
+          The Python documentation recommends using `defusedxml` instead of `xml` because the native Python
+          `xml` library is vulnerable to XML External Entity (XXE) attacks. These attacks can leak         
+          confidential data and "XML bombs" can cause denial of service.                                   
+                                                                                                           
+            1┆ from xml.dom import NamespaceErr
+                                    
+    dojo/tools/hiddenlayer/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_static" a function or an attribute? If it is a function, you may have meant self.is_static()
+          because self.is_static is always true.                                                             
+                                                                                                             
+          153┆ static_finding=self.is_static,
+            ⋮┆----------------------------------------
+          154┆ dynamic_finding=not self.is_static,
+                                  
+    dojo/tools/intigriti/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          316┆ finding.is_mitigated = True
+                                 
+    dojo/tools/lacework/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          226┆ finding.is_mitigated = True
+                                            
+    dojo/tools/mozilla_observatory/parser.py
+    ❯❱ rules.python.lang.correctness.common-mistakes.string-concat-in-list
+          ❰❰ Blocking ❱❱
+          Detected strings that are implicitly concatenated inside a list. Python will implicitly concatenate
+          strings when not explicitly delimited. Was this supposed to be individual elements of the list?    
+                                                                                                             
+           41┆ "**Result** : `" + node["result"] + "`"
+           42┆ "**expectation** : " + str(node.get("expectation")) + "`",
+                                   
+    dojo/tools/netsparker/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          100┆ finding.is_mitigated = False
+                                  
+    dojo/tools/nightfall/parser.py
+    ❯❱ rules.python.lang.correctness.common-mistakes.string-concat-in-list
+          ❰❰ Blocking ❱❱
+          Detected strings that are implicitly concatenated inside a list. Python will implicitly concatenate
+          strings when not explicitly delimited. Was this supposed to be individual elements of the list?    
+                                                                                                             
+          411┆ ("Rotate any credential that was exposed — assume it is compromised, whether or not "
+          412┆  "Nightfall could verify it."),
+                                              
+    dojo/tools/openvas/parser_v1/xml_parser.py
+   ❯❯❱ rules.python.lang.security.use-defused-xml
+          ❰❰ Blocking ❱❱
+          The Python documentation recommends using `defusedxml` instead of `xml` because the native Python
+          `xml` library is vulnerable to XML External Entity (XXE) attacks. These attacks can leak         
+          confidential data and "XML bombs" can cause denial of service.                                   
+                                                                                                           
+            2┆ from xml.dom import NamespaceErr
+                                              
+    dojo/tools/openvas/parser_v2/xml_parser.py
+   ❯❯❱ rules.python.lang.security.use-defused-xml
+          ❰❰ Blocking ❱❱
+          The Python documentation recommends using `defusedxml` instead of `xml` because the native Python
+          `xml` library is vulnerable to XML External Entity (XXE) attacks. These attacks can leak         
+          confidential data and "XML bombs" can cause denial of service.                                   
+                                                                                                           
+            3┆ from xml.dom import NamespaceErr
+                                
+    dojo/tools/openvex/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          165┆ finding.is_mitigated = True
+            ⋮┆----------------------------------------
+          192┆ finding.is_mitigated = True
+                             
+    dojo/tools/parser_test.py
+    ❯❱ rules.python.lang.security.audit.non-literal-import
+          ❰❰ Blocking ❱❱
+          Untrusted user input in `importlib.import_module()` function allows an attacker to load arbitrary
+          code. Avoid dynamic values in `importlib.import_module()` or use a whitelist to prevent running  
+          untrusted code.                                                                                  
+                                                                                                           
+           15┆ module = importlib.import_module(module_name)
+                                
+    dojo/tools/phpstan/parser.py
+    ❯❱ rules.python.lang.correctness.common-mistakes.string-concat-in-list
+          ❰❰ Blocking ❱❱
+          Detected strings that are implicitly concatenated inside a list. Python will implicitly concatenate
+          strings when not explicitly delimited. Was this supposed to be individual elements of the list?    
+                                                                                                             
+           77┆ (
+           78┆     "This error is reported outside of any file. PHPStan raises these when it "
+           79┆     "cannot complete the analysis, for example on a configuration problem or an "
+           80┆     "unreadable path, which means part of the codebase may not have been "
+           81┆     "analysed at all."
+           82┆ ),
+                            
+    dojo/tools/pmd/parser.py
+    ❯❱ rules.python.lang.maintainability.useless-if-body
+          ❰❰ Blocking ❱❱
+          Useless if statement; both blocks have the same body
+                                                              
+           41┆ elif row["Priority"] == "1":
+           42┆     priority = "Info"
+           43┆ else:
+           44┆     priority = "Info"
+                                   
+    dojo/tools/qualys/csv_parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          238┆ finding.is_mitigated = True
+            ⋮┆----------------------------------------
+          240┆ finding.is_mitigated = False
+            ⋮┆----------------------------------------
+          250┆ finding.is_mitigated = False
+   
+    ❯❱ rules.python.lang.maintainability.useless-if-body
+          ❰❰ Blocking ❱❱
+          Useless if statement; both blocks have the same body
+                                                              
+          254┆ if get_behaviour_setting("USE_FIRST_SEEN"):
+          255┆     if date := report_finding.get("LAST SCAN"):
+          256┆         date = parser.parse(date.replace("Z", ""))
+          257┆ elif date := report_finding.get("LAST SCAN"):
+          258┆     date = parser.parse(date.replace("Z", ""))
+                               
+    dojo/tools/qualys/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          350┆ finding.is_mitigated = temp["mitigated"]
+                                        
+    dojo/tools/redhatsatellite/parser.py
+    ❯❱ rules.python.lang.maintainability.useless-if-body
+          ❰❰ Blocking ❱❱
+          Useless if statement; both blocks have the same body
+                                                              
+           23┆ elif severity_input == "Low":
+           24┆     severity = "Low"
+           25┆ else:
+           26┆     severity = "Low"
+                                                                      
+    dojo/tools/reversinglabs_spectraassure/rlJsonInfo/cve_info_node.py
+   ❯❯❱ rules.python.lang.maintainability.useless-inner-function
+          ❰❰ Blocking ❱❱
+          function `bold` is defined inside a function but never used
+                                                                     
+           93┆ def bold(s: str) -> str:
+           94┆     return f"**{s}**"
+            ⋮┆----------------------------------------
+   ❯❯❱ rules.python.lang.maintainability.useless-inner-function
+          ❰❰ Blocking ❱❱
+          function `italic` is defined inside a function but never used
+                                                                       
+           96┆ def italic(s: str) -> str:
+           97┆     return f"*{s}*"
+            ⋮┆----------------------------------------
+   ❯❯❱ rules.python.lang.maintainability.useless-inner-function
+          ❰❰ Blocking ❱❱
+          function `item` is defined inside a function but never used
+                                                                     
+           99┆ def item(s: str) -> str:
+          100┆     return f"* {s}"
+                                    
+    dojo/tools/scout_suite/parser.py
+   ❯❯❱ rules.python.lang.maintainability.useless-inner-function
+          ❰❰ Blocking ❱❱
+          function `tabs` is defined inside a function but never used
+                                                                     
+          168┆ def tabs(n):
+          169┆     return " " * n * 2
+                             
+    dojo/tools/soos/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          243┆ finding.is_mitigated = True
+                                
+    dojo/tools/sslscan/parser.py
+   ❯❯❱ rules.python.lang.security.use-defused-xml
+          ❰❰ Blocking ❱❱
+          The Python documentation recommends using `defusedxml` instead of `xml` because the native Python
+          `xml` library is vulnerable to XML External Entity (XXE) attacks. These attacks can leak         
+          confidential data and "XML bombs" can cause denial of service.                                   
+                                                                                                           
+            2┆ from xml.dom import NamespaceErr
+                                   
+    dojo/tools/sslyze/parser_xml.py
+   ❯❯❱ rules.python.lang.security.use-defused-xml
+          ❰❰ Blocking ❱❱
+          The Python documentation recommends using `defusedxml` instead of `xml` because the native Python
+          `xml` library is vulnerable to XML External Entity (XXE) attacks. These attacks can leak         
+          confidential data and "XML bombs" can cause denial of service.                                   
+                                                                                                           
+            2┆ from xml.dom import NamespaceErr
+                                  
+    dojo/tools/threagile/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          108┆ finding.is_mitigated = True
+                                        
+    dojo/tools/threat_composer/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+           95┆ finding.is_mitigated = True
+            ⋮┆----------------------------------------
+           99┆ finding.is_mitigated = True
+                                      
+    dojo/tools/threat_dragon/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          100┆ finding.is_mitigated = True
+                                     
+    dojo/tools/veracode/xml_parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          201┆ finding.is_mitigated = is_mitigated
+            ⋮┆----------------------------------------
+          359┆ finding.is_mitigated = is_mitigated
+                                     
+    dojo/tools/veracode_sca/parser.py
+    ❯❱ rules.python.lang.maintainability.useless-if-body
+          ❰❰ Blocking ❱❱
+          Useless if statement; both blocks have the same body
+                                                              
+           71┆ if get_behaviour_setting("USE_FIRST_SEEN"):
+           72┆     date = parser.parse(issue.get("created_date"))
+           73┆ else:
+           74┆     date = parser.parse(issue.get("created_date"))
+   
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          161┆ finding.is_mitigated = True
+   
+    ❯❱ rules.python.lang.maintainability.useless-if-body
+          ❰❰ Blocking ❱❱
+          Useless if statement; both blocks have the same body
+                                                              
+          206┆ if get_behaviour_setting("USE_FIRST_SEEN"):
+          207┆     date = datetime.strptime(
+          208┆         row.get("Issue opened: Scan date"), "%d %b %Y %H:%M%p %Z",
+          209┆     )
+          210┆ else:
+          211┆     date = datetime.strptime(
+          212┆         row.get("Issue opened: Scan date"), "%d %b %Y %H:%M%p %Z",
+          213┆     )
+   
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          257┆ finding.is_mitigated = True
+                            
+    dojo/tools/wiz/parser.py
+    ❯❱ rules.python.lang.correctness.baseclass-attribute-override
+          ❰❰ Blocking ❱❱
+          Class WizParser inherits from both `WizParserByTitle` and `WizParserByDetailedName` which both have
+          a method named `$F`; one of these methods will be overwritten.                                     
+                                                                                                             
+          208┆ class WizParser(
+                                  
+    dojo/tools/yeswehack/parser.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_mitigated" a function or an attribute? If it is a function, you may have meant
+          finding.is_mitigated() because finding.is_mitigated is always true.                  
+                                                                                               
+          248┆ finding.is_mitigated = True
+                         
+    dojo/user/ui/views.py
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_active" a function or an attribute? If it is a function, you may have meant u.is_active()
+          because u.is_active is always true.                                                             
+                                                                                                          
+          182┆ @user_passes_test(lambda u: u.is_active)
+   
+    ❯❱ rules.python.django.security.audit.unvalidated-password
+          ❰❰ Blocking ❱❱
+          The password on 'user' is being set without validating the password. Call                           
+          django.contrib.auth.password_validation.validate_password() with validation functions before setting
+          the password. See https://docs.djangoproject.com/en/3.0/topics/auth/passwords/ for more information.
+                                                                                                              
+           ▶▶┆ Autofix ▶ if django.contrib.auth.password_validation.validate_password(new_password, user=user):
+              user.set_password(new_password)                                                                  
+          331┆ user.set_password(new_password)
+   
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_superuser" a function or an attribute? If it is a function, you may have meant
+          request.user.is_superuser() because request.user.is_superuser is always true.        
+                                                                                               
+          376┆ if not request.user.is_superuser and form.cleaned_data["is_superuser"]:
+            ⋮┆----------------------------------------
+          381┆ elif not request.user.is_superuser and form.cleaned_data["is_staff"]:
+   
+    ❯❱ rules.python.django.security.audit.unvalidated-password
+          ❰❰ Blocking ❱❱
+          The password on 'user' is being set without validating the password. Call                           
+          django.contrib.auth.password_validation.validate_password() with validation functions before setting
+          the password. See https://docs.djangoproject.com/en/3.0/topics/auth/passwords/ for more information.
+                                                                                                              
+           ▶▶┆ Autofix ▶ if django.contrib.auth.password_validation.validate_password(password, user=user):
+              user.set_password(password)                                                                  
+          390┆ user.set_password(password)
+   
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_superuser" a function or an attribute? If it is a function, you may have meant
+          request.user.is_superuser() because request.user.is_superuser is always true.        
+                                                                                               
+          452┆ if not request.user.is_superuser and form.cleaned_data["is_superuser"]:
+            ⋮┆----------------------------------------
+          457┆ elif not request.user.is_superuser and form.cleaned_data["is_staff"] != user.is_staff:
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_staff" a function or an attribute? If it is a function, you may have meant user.is_staff()
+          because user.is_staff is always true.                                                            
+                                                                                                           
+          457┆ elif not request.user.is_superuser and form.cleaned_data["is_staff"] != user.is_staff:
+            ⋮┆----------------------------------------
+    ❯❱ rules.python.lang.maintainability.is-function-without-parentheses
+          ❰❰ Blocking ❱❱
+          Is "is_staff" a function or an attribute? If it is a function, you may have meant u.is_staff()
+          because u.is_staff is always true.                                                            
+                                                                                                        
+          561┆ @user_passes_test(lambda u: u.is_staff)
+            ⋮┆----------------------------------------
+          587┆ @user_passes_test(lambda u: u.is_staff)
+            ⋮┆----------------------------------------
+          613┆ @user_passes_test(lambda u: u.is_staff)
+            ⋮┆----------------------------------------
+          631┆ @user_passes_test(lambda u: u.is_staff)
+   
+    ❯❱ rules.python.lang.best-practice.logging-error-without-handling
+          ❰❰ Blocking ❱❱
+          Errors should only be logged when handled. The code logs the error and propogates the exception,
+          consider reducing the level to warning or info.                                                 
+                                                                                                          
+          737┆ logger.error("SMTP Server Connection Failure: %s", e)
+          738┆ msg = "SMTP server is not configured correctly..."
+          739┆ raise ValidationError(msg)

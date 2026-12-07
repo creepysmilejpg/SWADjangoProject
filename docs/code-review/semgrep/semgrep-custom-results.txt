@@ -1,0 +1,310 @@
+                    
+                    
+┌──────────────────┐
+│ 54 Code Findings │
+└──────────────────┘
+                                       
+    dojo/authorization/authorization.py
+     ❱ out.dd-staff-flag-authorization
+          ❰❰ Blocking ❱❱
+          Authorization decided by the is_staff flag alone. In the OSS edition staff status bypasses every
+          per-Asset access list (assurance case R3.3); inventory of the places that rely on it.           
+                                                                                                          
+          111┆ return bool(user.is_staff)
+            ⋮┆----------------------------------------
+          125┆ if user.is_staff:
+          126┆     return True
+            ⋮┆----------------------------------------
+          130┆ if user.is_staff:
+          131┆     return True
+            ⋮┆----------------------------------------
+          170┆ return bool(user.is_staff)
+            ⋮┆----------------------------------------
+          177┆ return bool(user.is_staff)
+            ⋮┆----------------------------------------
+          203┆ return bool(user.is_staff)
+                                    
+    dojo/authorization/middleware.py
+    ❯❱ out.dd-fail-open-authorization-lookup
+          ❰❰ Blocking ❱❱
+          Authorization middleware returns (allows) when no permission entry is found for the URL. A view that
+          is added without an URL_PERMISSIONS entry or an inline check is reachable by any authenticated user.
+                                                                                                              
+           29┆ checks = URL_PERMISSIONS.get(url_name)
+           30┆ if not checks:
+           31┆     return
+                                             
+    dojo/authorization/query_registrations.py
+     ❱ out.dd-staff-flag-authorization
+          ❰❰ Blocking ❱❱
+          Authorization decided by the is_staff flag alone. In the OSS edition staff status bypasses every
+          per-Asset access list (assurance case R3.3); inventory of the places that rely on it.           
+                                                                                                          
+           60┆ return bool(user.is_staff)
+                                 
+    dojo/finding/deduplication.py
+    ❯❱ out.dd-raw-sql
+          ❰❰ Blocking ❱❱
+          Raw SQL execution. Confirm every value is passed as a bound parameter.
+                                                                                
+          1001┆ cursor.execute(
+          1002┆     f"SELECT id FROM {connection.ops.quote_name(Finding._meta.db_table)} "
+          1003┆     "WHERE id = ANY(%s) ORDER BY id FOR KEY SHARE",
+          1004┆     [ids_to_lock],
+          1005┆ )
+            ⋮┆----------------------------------------
+          1735┆ cursor.execute(sql, params)
+                          
+    dojo/finding/helper.py
+    ❯❱ out.dd-raw-sql
+          ❰❰ Blocking ❱❱
+          Raw SQL execution. Confirm every value is passed as a bound parameter.
+                                                                                
+          1267┆ cursor.execute(
+          1268┆     f"SELECT id FROM {connection.ops.quote_name(Finding._meta.db_table)} "
+          1269┆     "WHERE id = %s FOR KEY SHARE",
+          1270┆     [finding.id],
+          1271┆ )
+                           
+    dojo/finding/ui/urls.py
+    ❯❱ out.dd-secret-in-url-path
+          ❰❰ Blocking ❱❱
+          A shared secret is carried in the URL path. URL paths are written to reverse-proxy and application
+          access logs and may be kept in the sending system's configuration.                                
+                                                                                                            
+          153┆ re_path(r"^finding/image/(?P<token>[^/]+)$", views.download_finding_pic,
+          154┆     name="download_finding_pic"),
+                                 
+    dojo/importers/import_lock.py
+    ❯❱ out.dd-raw-sql
+          ❰❰ Blocking ❱❱
+          Raw SQL execution. Confirm every value is passed as a bound parameter.
+                                                                                
+           97┆ cursor.execute("SELECT pg_advisory_lock_shared(%s, %s)", [TEST_IMPORT_LOCK_CLASS, test_id])
+            ⋮┆----------------------------------------
+          125┆ cursor.execute(
+          126┆     "SELECT test_id, pg_advisory_unlock_shared(%s, test_id) FROM unnest(%s::int[]) AS
+               test_id",                                                                            
+          127┆     [TEST_IMPORT_LOCK_CLASS, list(test_ids)],
+          128┆ )
+            ⋮┆----------------------------------------
+          177┆ cursor.execute(
+          178┆     "SELECT test_id FROM unnest(%s::int[]) AS test_id WHERE NOT
+               pg_try_advisory_xact_lock(%s, test_id)",                       
+          179┆     [ids, TEST_IMPORT_LOCK_CLASS],
+          180┆ )
+            ⋮┆----------------------------------------
+          201┆ cursor.execute(
+          202┆     """
+          203┆     SELECT locks.objid::bigint, locks.pid, activity.state,
+          204┆            EXTRACT(EPOCH FROM clock_timestamp() - activity.state_change)
+          205┆     FROM pg_locks AS locks
+          206┆     LEFT JOIN pg_stat_activity AS activity ON activity.pid = locks.pid
+          207┆     WHERE locks.locktype = 'advisory' AND locks.granted AND locks.objsubid = 2
+          208┆       AND locks.database = (SELECT oid FROM pg_database WHERE datname = current_database())
+          209┆       AND locks.classid::bigint = %s AND (%s::bigint[] IS NULL OR locks.objid::bigint =
+               ANY(%s::bigint[]))                                                                     
+          210┆     """,
+             [hid 2 additional lines, adjust with --max-lines-per-finding] 
+          311┆ cursor.execute("SELECT pg_try_advisory_lock(%s, %s)", [TEST_IMPORT_TURN_LOCK_CLASS,
+               test_id])                                                                          
+            ⋮┆----------------------------------------
+          334┆ cursor.execute("SELECT pg_advisory_unlock(%s, %s)", [TEST_IMPORT_TURN_LOCK_CLASS, test_id])
+            ⋮┆----------------------------------------
+          359┆ cursor.execute(
+          360┆     "SELECT test_id, pg_advisory_unlock(%s, test_id) FROM unnest(%s::int[]) AS test_id",
+          361┆     [TEST_IMPORT_TURN_LOCK_CLASS, list(test_ids)],
+          362┆ )
+                       
+    dojo/jira/models.py
+    ❯❱ out.dd-plaintext-credential-model-field
+          ❰❰ Blocking ❱❱
+          Credential-like model field stored in a plain CharField/TextField (no field-level encryption).
+                                                                                                        
+           14┆ password = models.CharField(max_length=2000, verbose_name=_("Password/Token"),           
+               help_text=_("Password or API Token, see DefectDojo documentation for more information."))
+                     
+    dojo/jira/urls.py
+    ❯❱ out.dd-secret-in-url-path
+          ❰❰ Blocking ❱❱
+          A shared secret is carried in the URL path. URL paths are written to reverse-proxy and application
+          access logs and may be kept in the sending system's configuration.                                
+                                                                                                            
+            6┆ re_path(r"^webhook/(?P<secret>[\w-]+)$", views.webhook, name="web_hook_secret"),
+            ⋮┆----------------------------------------
+            8┆ re_path(r"^jira/webhook/(?P<secret>[\w-]+)$", views.webhook, name="jira_web_hook_secret"),
+                      
+    dojo/jira/views.py
+     ❱ out.dd-httpresponse-dynamic-body
+          ❰❰ Blocking ❱❱
+          HttpResponse body built from a variable or f-string with the default text/html content type. Confirm
+          the value cannot contain request-controlled markup or set content_type="text/plain".                
+                                                                                                              
+           50┆ return HttpResponse(message, status=200)
+   
+    ❯❱ out.dd-authentication-toggle
+          ❰❰ Blocking ❱❱
+          Authentication of an inbound request depends on a runtime toggle; when the toggle is set the request
+          is processed without any credential check.                                                          
+                                                                                                              
+           77┆ if not system_settings.disable_jira_webhook_secret:
+           78┆     # Make sure there is a value for the webhook secret before making a comparison
+           79┆     if not system_settings.jira_webhook_secret:
+           80┆         return webhook_responser_handler("info", "Ignoring incoming webhook as JIRA Webhook
+               secret is empty in Defect Dojo system settings.")                                          
+           81┆     # Make sure the secret supplied in the path of the webhook request matches the
+           82┆     # secret supplied in the system settings
+           83┆     # Compared in constant time, so the response time does not tell how much of a guess
+               matched.                                                                               
+           84┆     if not hmac.compare_digest((secret or "").encode(),
+               system_settings.jira_webhook_secret.encode()):         
+           85┆         return webhook_responser_handler("info", "Invalid or no secret provided to JIRA
+               Webhook")                                                                              
+   
+     ❱ out.dd-httpresponse-dynamic-body
+          ❰❰ Blocking ❱❱
+          HttpResponse body built from a variable or f-string with the default text/html content type. Confirm
+          the value cannot contain request-controlled markup or set content_type="text/plain".                
+                                                                                                              
+           95┆ return webhook_responser_handler("debug", f"Failed to parse JSON: {e}")
+            ⋮┆----------------------------------------
+           99┆ return webhook_responser_handler("info", f"Unrecognized JIRA webhook event received:
+               {parsed.get('webhookEvent')}")                                                      
+            ⋮┆----------------------------------------
+          114┆ return webhook_responser_handler("info", f"JIRA issue {jid} is not linked to a DefectDojo
+               Finding")                                                                                
+            ⋮┆----------------------------------------
+          128┆ return webhook_responser_handler("info", f"Received issue update for {jissue.jira_key} for
+               unknown object")                                                                          
+            ⋮┆----------------------------------------
+          254┆ return webhook_responser_handler("info", f"JIRA issue {jid} is not linked to a DefectDojo
+               Finding")                                                                                
+            ⋮┆----------------------------------------
+          262┆ return webhook_responser_handler("debug", f"skipping incoming JIRA comment as the user id
+               of the comment in JIRA {commenter.lower()} matches the JIRA username in DefectDojo       
+               {jira_user_id.lower()}")                                                                 
+            ⋮┆----------------------------------------
+          276┆ return webhook_responser_handler("info", f"Received issue update for {jissue.jira_key} for
+               unknown object")                                                                          
+                            
+    dojo/product/ui/views.py
+    ❯❱ out.dd-authorized-users-change-without-audit
+          ❰❰ Blocking ❱❱
+          Access-list membership is changed through the authorized_users ManyToMany manager. The auto-  
+          generated through table is not registered with pghistory, so this change leaves no audit event
+          (assurance case R4.2).                                                                        
+                                                                                                        
+          1693┆ product.authorized_users.add(*users)
+            ⋮┆----------------------------------------
+          1715┆ product.authorized_users.remove(user)
+                                  
+    dojo/settings/settings.dist.py
+    ❯❱ out.dd-insecure-default-setting
+          ❰❰ Blocking ❱❱
+          Security control is off (or unlimited) in the shipped default; the adopting organization must set
+          the environment variable to get the protection.                                                  
+                                                                                                           
+           58┆ DD_SECURE_SSL_REDIRECT=(bool, False),
+            ⋮┆----------------------------------------
+           60┆ DD_SECURE_HSTS_INCLUDE_SUBDOMAINS=(bool, False),
+            ⋮┆----------------------------------------
+           62┆ DD_SESSION_COOKIE_SECURE=(bool, False),
+            ⋮┆----------------------------------------
+           66┆ DD_CSRF_COOKIE_SECURE=(bool, False),
+            ⋮┆----------------------------------------
+           78┆ DD_SECURE_PROXY_SSL_HEADER=(bool, False),
+            ⋮┆----------------------------------------
+          165┆ DD_CREDENTIAL_AES_256_KEY=(str, "."),
+            ⋮┆----------------------------------------
+          275┆ DD_RATE_LIMITER_ENABLED=(bool, False),
+            ⋮┆----------------------------------------
+          284┆ DD_RATE_LIMITER_BLOCK=(bool, False),
+            ⋮┆----------------------------------------
+          286┆ DD_RATE_LIMITER_ACCOUNT_LOCKOUT=(bool, False),
+            ⋮┆----------------------------------------
+          313┆ DD_API_TOKEN_DEFAULT_EXPIRY_DAYS=(int, 0),
+                                        
+    dojo/tools/burp_suite_dast/parser.py
+     ❱ out.dd-xml-parser-inventory
+          ❰❰ Blocking ❱❱
+          XML/HTML parsed with a library other than defusedxml. Confirm the parser cannot resolve external
+          entities or load DTDs (lxml HTMLParser does not; lxml XMLParser does by default).               
+                                                                                                          
+           36┆ tree = html.parse(filename)
+                                  
+    dojo/tools/sonarqube/parser.py
+     ❱ out.dd-xml-parser-inventory
+          ❰❰ Blocking ❱❱
+          XML/HTML parsed with a library other than defusedxml. Confirm the parser cannot resolve external
+          entities or load DTDs (lxml HTMLParser does not; lxml XMLParser does by default).               
+                                                                                                          
+           44┆ tree = etree.parse(file, parser)
+                                            
+    dojo/tools/sonarqube/soprasteria_json.py
+     ❱ out.dd-xml-parser-inventory
+          ❰❰ Blocking ❱❱
+          XML/HTML parsed with a library other than defusedxml. Confirm the parser cannot resolve external
+          entities or load DTDs (lxml HTMLParser does not; lxml XMLParser does by default).               
+                                                                                                          
+           33┆ html_desc_as_e_tree = etree.fromstring(issue_detail["htmlDesc"], parser)
+                         
+    dojo/user/ui/views.py
+     ❱ out.dd-staff-flag-authorization
+          ❰❰ Blocking ❱❱
+          Authorization decided by the is_staff flag alone. In the OSS edition staff status bypasses every
+          per-Asset access list (assurance case R3.3); inventory of the places that rely on it.           
+                                                                                                          
+          561┆ @user_passes_test(lambda u: u.is_staff)
+   
+    ❯❱ out.dd-authorized-users-change-without-audit
+          ❰❰ Blocking ❱❱
+          Access-list membership is changed through the authorized_users ManyToMany manager. The auto-  
+          generated through table is not registered with pghistory, so this change leaves no audit event
+          (assurance case R4.2).                                                                        
+                                                                                                        
+          572┆ product.authorized_users.add(user)
+   
+     ❱ out.dd-staff-flag-authorization
+          ❰❰ Blocking ❱❱
+          Authorization decided by the is_staff flag alone. In the OSS edition staff status bypasses every
+          per-Asset access list (assurance case R3.3); inventory of the places that rely on it.           
+                                                                                                          
+          587┆ @user_passes_test(lambda u: u.is_staff)
+   
+    ❯❱ out.dd-authorized-users-change-without-audit
+          ❰❰ Blocking ❱❱
+          Access-list membership is changed through the authorized_users ManyToMany manager. The auto-  
+          generated through table is not registered with pghistory, so this change leaves no audit event
+          (assurance case R4.2).                                                                        
+                                                                                                        
+          598┆ pt.authorized_users.add(user)
+   
+     ❱ out.dd-staff-flag-authorization
+          ❰❰ Blocking ❱❱
+          Authorization decided by the is_staff flag alone. In the OSS edition staff status bypasses every
+          per-Asset access list (assurance case R3.3); inventory of the places that rely on it.           
+                                                                                                          
+          613┆ @user_passes_test(lambda u: u.is_staff)
+   
+    ❯❱ out.dd-authorized-users-change-without-audit
+          ❰❰ Blocking ❱❱
+          Access-list membership is changed through the authorized_users ManyToMany manager. The auto-  
+          generated through table is not registered with pghistory, so this change leaves no audit event
+          (assurance case R4.2).                                                                        
+                                                                                                        
+          620┆ product.authorized_users.remove(user)
+   
+     ❱ out.dd-staff-flag-authorization
+          ❰❰ Blocking ❱❱
+          Authorization decided by the is_staff flag alone. In the OSS edition staff status bypasses every
+          per-Asset access list (assurance case R3.3); inventory of the places that rely on it.           
+                                                                                                          
+          631┆ @user_passes_test(lambda u: u.is_staff)
+   
+    ❯❱ out.dd-authorized-users-change-without-audit
+          ❰❰ Blocking ❱❱
+          Access-list membership is changed through the authorized_users ManyToMany manager. The auto-  
+          generated through table is not registered with pghistory, so this change leaves no audit event
+          (assurance case R4.2).                                                                        
+                                                                                                        
+          638┆ pt.authorized_users.remove(user)

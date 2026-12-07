@@ -1,0 +1,171 @@
+# Team 5 custom Semgrep rules for the DefectDojo code review (CYBR 8420).
+# Each rule maps to a CWE on the team checklist or to a rebuttal in our assurance cases.
+# These are audit/inventory rules: a match is a location to review, not a confirmed vulnerability.
+rules:
+  - id: dd-authorized-users-change-without-audit
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Access-list membership is changed through the authorized_users ManyToMany manager.
+      The auto-generated through table is not registered with pghistory, so this change
+      leaves no audit event (assurance case R4.2).
+    metadata: {cwe: "CWE-778: Insufficient Logging", claim: "Claim 4 / R4.2"}
+    pattern-either:
+      - pattern: $OBJ.authorized_users.add(...)
+      - pattern: $OBJ.authorized_users.remove(...)
+      - pattern: $OBJ.authorized_users.set(...)
+      - pattern: $OBJ.authorized_users.clear(...)
+
+  - id: dd-plaintext-credential-model-field
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Credential-like model field stored in a plain CharField/TextField (no field-level encryption).
+    metadata: {cwe: "CWE-256: Plaintext Storage of a Password", claim: "Claim 5 / R5.1"}
+    patterns:
+      - pattern-either:
+          - pattern: $F = models.CharField(...)
+          - pattern: $F = models.TextField(...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: ^(password|api_key|secret|.*_secret|token|header_value)$
+
+  - id: dd-secret-in-url-path
+    languages: [python]
+    severity: WARNING
+    message: >-
+      A shared secret is carried in the URL path. URL paths are written to reverse-proxy and
+      application access logs and may be kept in the sending system's configuration.
+    metadata: {cwe: "CWE-598: Use of GET Request Method With Sensitive Query Strings", related_cwe: "CWE-532", claim: "Claim 5 / R5.3"}
+    patterns:
+      - pattern: re_path("$P", ...)
+      - metavariable-regex:
+          metavariable: $P
+          regex: .*\(\?P<(secret|token|key)>.*
+
+  - id: dd-authentication-toggle
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Authentication of an inbound request depends on a runtime toggle; when the toggle is set
+      the request is processed without any credential check.
+    metadata: {cwe: "CWE-306: Missing Authentication for Critical Function", related_cwe: "CWE-287", claim: "Claim 5 / R5.3"}
+    pattern: |
+      if not $S.disable_jira_webhook_secret:
+          ...
+
+  - id: dd-httpresponse-dynamic-body
+    languages: [python]
+    severity: INFO
+    message: >-
+      HttpResponse body built from a variable or f-string with the default text/html content type.
+      Confirm the value cannot contain request-controlled markup or set content_type="text/plain".
+    metadata: {cwe: "CWE-79: Cross-site Scripting"}
+    patterns:
+      - pattern-either:
+          - pattern: HttpResponse(f"...", ...)
+          - pattern: HttpResponse($MSG, ...)
+          - pattern: webhook_responser_handler($L, f"...")
+      - pattern-not: HttpResponse("...", ...)
+      - pattern-not: HttpResponse(..., content_type=..., ...)
+
+  - id: dd-fail-open-authorization-lookup
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Authorization middleware returns (allows) when no permission entry is found for the URL.
+      A view that is added without an URL_PERMISSIONS entry or an inline check is reachable by
+      any authenticated user.
+    metadata: {cwe: "CWE-862: Missing Authorization", related_cwe: "CWE-636: Not Failing Securely", claim: "Claim 3 / R3.1"}
+    patterns:
+      - pattern-inside: |
+          def process_view(...):
+              ...
+      - pattern: |
+          $CHECKS = $MAP.get($KEY)
+          if not $CHECKS:
+              return
+
+  - id: dd-staff-flag-authorization
+    languages: [python]
+    severity: INFO
+    message: >-
+      Authorization decided by the is_staff flag alone. In the OSS edition staff status bypasses
+      every per-Asset access list (assurance case R3.3); inventory of the places that rely on it.
+    metadata: {cwe: "CWE-285: Improper Authorization", claim: "Claim 3 / R3.3, Claim 4"}
+    pattern-either:
+      - pattern: 'user_passes_test(lambda $U: $U.is_staff)'
+      - pattern: return bool($U.is_staff)
+      - pattern: |
+          if $U.is_staff:
+              return True
+
+  - id: dd-xml-parser-inventory
+    languages: [python]
+    severity: INFO
+    message: >-
+      XML/HTML parsed with a library other than defusedxml. Confirm the parser cannot resolve
+      external entities or load DTDs (lxml HTMLParser does not; lxml XMLParser does by default).
+    metadata: {cwe: "CWE-611: Improper Restriction of XML External Entity Reference", claim: "Claim 1 / R1.3 (E1.3.4)"}
+    pattern-either:
+      - pattern: lxml.etree.parse(...)
+      - pattern: lxml.etree.fromstring(...)
+      - pattern: lxml.etree.XML(...)
+      - pattern: lxml.etree.XMLParser(...)
+      - pattern: lxml.html.parse(...)
+      - pattern: lxml.html.fromstring(...)
+      - pattern: xml.etree.ElementTree.parse(...)
+      - pattern: xml.etree.ElementTree.fromstring(...)
+      - pattern: xml.dom.minidom.parse(...)
+      - pattern: xml.dom.minidom.parseString(...)
+      - pattern: xml.sax.parse(...)
+
+  - id: dd-archive-opened-without-safe-wrapper
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Archive opened directly instead of through dojo.tools.utils.safe_open_zip, which enforces
+      member-count, size and compression-ratio limits.
+    metadata: {cwe: "CWE-409: Improper Handling of Highly Compressed Data", related_cwe: "CWE-400", claim: "Claim 1 / R1.3"}
+    patterns:
+      - pattern-either:
+          - pattern: zipfile.ZipFile(...)
+          - pattern: tarfile.open(...)
+          - pattern: gzip.open(...)
+      - pattern-not-inside: |
+          def safe_open_zip(...):
+              ...
+
+  - id: dd-unsafe-deserialization
+    languages: [python]
+    severity: ERROR
+    message: Untrusted scan content passed to an unsafe loader.
+    metadata: {cwe: "CWE-502: Deserialization of Untrusted Data", claim: "Claim 1 / R1.3"}
+    pattern-either:
+      - pattern: pickle.load(...)
+      - pattern: pickle.loads(...)
+      - pattern: yaml.load(...)
+      - pattern: yaml.unsafe_load(...)
+      - pattern: eval(...)
+      - pattern: exec(...)
+
+  - id: dd-raw-sql
+    languages: [python]
+    severity: WARNING
+    message: Raw SQL execution. Confirm every value is passed as a bound parameter.
+    metadata: {cwe: "CWE-89: SQL Injection"}
+    pattern-either:
+      - pattern: $Q.raw(...)
+      - pattern: $Q.extra(...)
+      - pattern: $C.execute(...)
+      - pattern: RawSQL(...)
+
+  - id: dd-insecure-default-setting
+    languages: [generic]
+    paths: {include: ["settings.dist.py"]}
+    severity: WARNING
+    message: >-
+      Security control is off (or unlimited) in the shipped default; the adopting organization
+      must set the environment variable to get the protection.
+    metadata: {cwe: "CWE-1188: Initialization of a Resource with an Insecure Default", claim: "Claims 1-5"}
+    pattern-regex: 'DD_(SESSION_COOKIE_SECURE|CSRF_COOKIE_SECURE|SECURE_SSL_REDIRECT|SECURE_HSTS_INCLUDE_SUBDOMAINS|SECURE_PROXY_SSL_HEADER|RATE_LIMITER_ENABLED|RATE_LIMITER_BLOCK|RATE_LIMITER_ACCOUNT_LOCKOUT)=\(bool, False\)|DD_API_TOKEN_DEFAULT_EXPIRY_DAYS=\(int, 0\)|DD_AUDITLOG_FLUSH_RETENTION_PERIOD"?: \(int, -1\)|DD_CREDENTIAL_AES_256_KEY=\(str, "\."\)'
