@@ -474,7 +474,7 @@ Work for this assignment was tracked as issues on the repository's Project Board
 
 **Ray Donner.** *(to be added)*
 
-**Chandler Crist.** *(to be added)*
+**Chandler Crist.** One of the largest things that I took away from this assignment was the importance of establishing a focused code review strategy before actually reviewing the code. DefectDojo's codebase is quite large, so identifying relevant CWEs and narrowing the scope based on our previous assurance claims and threat models made this assignment more manageable. I found it interesting how much automated scanning results can vary between tools and how important manual review is when determine whether a finding presents legitimate security risks. Coming from a background of security and compliance, it was particularly useful to see how our previous security assessments can be applied directly to reviewing source code rather than treating them as separate activities. 
 
 ### Team reflection
 
