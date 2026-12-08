@@ -54,6 +54,48 @@ The tools were selected because DefectDojo primarily uses Python and Django. Aut
 
 Automated findings will be reviewed manually to determine their validity and relevance to our hypothetical operational environment.
 
+### Bandit Code review
+
+Bandit 1.9.4 (Python 3.15.2) was run on 2026-12-07 against DefectDojo's `dojo/` for the files and directory's defined the "Scope of Code review section". All verdicts found in the table below are the human decided verdicts after evaluation by the code reviewer (Grant Nichter for bandit code review). AI was only used to provide insight's into the possible vulnerabilities and format the output from Bandit into a more readable format. 
+
+#### Scan coverage
+
+| Target | Scope | Lines of code | Issues | Low | Medium | High |
+|---|---|---:|---:|---:|---:|---:|
+| `user/authentication.py` | File | 140 | 0 | 0 | 0 | 0 |
+| `importers/` | Directory (-r) | 5,552 | 0 | 0 | 0 | 0 |
+| `tools/` | Directory (-r) | 62,228 | 7 | 5 | 2 | 0 |
+| `finding/` | Directory (-r) | 12,114 | 7 | 0 | 7 | 0 |
+| `authorization/authorization.py` | File | 182 | 0 | 0 | 0 | 0 |
+| `auditlog/services.py` | File | 399 | 0 | 0 | 0 | 0 |
+| `user/ui/views.py` | File | 624 | 0 | 0 | 0 | 0 |
+| `product/ui/views.py` | File | 1,404 | 0 | 0 | 0 | 0 |
+| `jira/` | Directory (-r) | 3,270 | 1 | 1 | 0 | 0 |
+| `settings/settings.dist.py` | File | 1,656 | 0 | 0 | 0 | 0 |
+| **Total** | | **87,569** | **15** | **6** | **9** | **0** |
+
+#### Findings and evaluation
+
+| # | Location | Bandit test | Severity | Confidence | CWE | Verdict | Rationale |
+|---|---|---|---|---|---|---|---|
+| 1 | `tools/contrast/parser.py:62` | B104 hardcoded_bind_all_interfaces | Medium | Medium | CWE-605 | False positive | `"0.0.0.0"` is a placeholder host stored on the finding's location record (`LocationData.url`) when parsing a Contrast report. No socket is bound. The line is already suppressed for Ruff (`# noqa: S104`), which Bandit does not honor. |
+| 2 | `tools/contrast/parser.py:70` | B104 hardcoded_bind_all_interfaces | Medium | Medium | CWE-605 | False positive | Same pattern as #1 on the legacy `Endpoint` code path. No network binding. |
+| 3 | `tools/fortify/fpr_parser.py:3` | B405 blacklist (xml.etree import) | Low | High | CWE-20 | False positive | `Element` is imported only for type hints. The uploaded FPR XML is parsed with `defusedxml.ElementTree.fromstring` (line 54), which mitigates XXE and entity-expansion attacks. |
+| 4 | `tools/immuniweb/parser.py:135` | B105 hardcoded_password_string | Low | Medium | CWE-259 | False positive | Overwrites passwords in report examples with `"REDACTED"`. It removes a secret rather than storing one. |
+| 5 | `tools/rusty_hog/parser.py:76` | B105 hardcoded_password_string | Low | Medium | CWE-259 | False positive | Empty-string initialization of a variable named `found_secret_string`. No credential. |
+| 6 | `tools/trivy/parser.py:58` | B105 hardcoded_password_string | Low | Medium | CWE-259 | False positive | Markdown template for describing secrets Trivy detects. Flagged only because of `SECRET` in the constant name. |
+| 7 | `tools/trivy_operator/secrets_handler.py:14` | B105 hardcoded_password_string | Low | Medium | CWE-259 | False positive | Same template as #6, in the Trivy Operator parser. |
+| 8 | `finding/deduplication.py:1002` | B608 hardcoded_sql_expressions | Medium | Medium | CWE-89 | False positive | Only the table name is interpolated. It comes from model metadata and is quoted by `connection.ops.quote_name()`. The IDs are passed as a bound parameter. |
+| 9 | `finding/deduplication.py:1729` | B608 hardcoded_sql_expressions | Medium | Low | CWE-89 | False positive | All interpolated identifiers come from model metadata. The only caller (`management/commands/dedupe.py:168`) passes `fields=["hash_code"]`, and every row value is bound as a parameter. |
+| 10 | `finding/helper.py:1268` | B608 hardcoded_sql_expressions | Medium | Medium | CWE-89 | False positive | Same pattern as #8. `finding.id` is passed as a bound parameter. |
+| 11 | `finding/ui/forms.py:91` | B703 django_mark_safe | Medium | High | CWE-80 | Accepted risk | `BulletListDisplayWidget` builds unescaped HTML and passes it to `mark_safe()`. Its only input is the hard-coded `CVSS_CALCULATOR_URLS` dict, so no user data reaches it today. It would become XSS if user or database values were passed in. Hardening: `format_html_join()`. |
+| 12 | `finding/ui/forms.py:91` | B308 blacklist (mark_safe) | Medium | High | CWE-79 | Accepted risk | Duplicate of #11 (same line, reported under B308). |
+| 13 | `finding/ui/views.py:1789` | B703 django_mark_safe | Medium | High | CWE-80 | Needs more review | `mark_safe()` wraps a string built with `.format()`. The inserted value is `reverse("edit_template", args=(template.id,))`, a Django-generated URL with an integer ID, so no user input appears to reach it. Pending further review. Using `format_html()` would remove the need for `mark_safe()`. |
+| 14 | `finding/ui/views.py:1789` | B308 blacklist (mark_safe) | Medium | High | CWE-79 | Needs more review | Duplicate of #13 (same line, reported under B308). |
+| 15 | `jira/api/serializers.py:92` | B105 hardcoded_password_string | Low | Medium | CWE-259 | False positive | `"password"` is the field name in a validation-error dict. The string is the error message, not a credential. |
+
+**Summary:** Bandit reported 15 findings on 13 unique lines. B703 and B308 both flag each `mark_safe()` call, so those lines count twice. None were High severity. Verdicts: 11 false positive, 2 accepted risk, 2 needs more review. The two that need more review are both very low priority vulnerabilities that that are more of a formatting/best practices issue than a true concerning vulnerability. They are added into the "needs more review" designation because it is something that should be fixed. However depending on the priorities of the developers, this is likely something that would fall under the "accepted risk" catagory in most orgonizations.   
+
 ## 2. Documentation of Code Review Strategy
 
 ### What challenges did you expect before starting the code review?
