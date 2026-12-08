@@ -1,3 +1,20 @@
+# Code Analysis
+
+**Team 5**
+
+| Member | Role |
+|---|---|
+| Ray Donner | Contributor |
+| Grant Nichter | Team Lead |
+| Alex Bahwawsi | Contributor |
+| Chandler Crist | Contributor |
+
+**Team GitHub Repository:** [github.com/creepysmilejpg/SWADjangoProject](https://github.com/creepysmilejpg/SWADjangoProject)
+
+Task assignments, discussion, and progress tracking for this project are managed through the repository's GitHub Project Board, where issues are linked to board cards and closed only after review/comment.
+
+---
+
 # Part 1: Code Review
 
 ## 1. Code Review Strategy
